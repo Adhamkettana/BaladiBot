@@ -3,9 +3,7 @@ import streamlit as st
 from dotenv import load_dotenv
 import google.generativeai as genai
 
-# ----------------------------
-# Setup
-# ----------------------------
+# set up the app and load environment variables
 load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -27,15 +25,14 @@ GEMINI_EXPLAIN_MODEL = "gemini-2.5-flash"
 GEMINI_FORMAT_MODEL = "gemini-2.5-flash"
 
 
-# ----------------------------
-# Helper: Render mixed Arabic/English text with correct direction
-# ----------------------------
+
+# helper to correctly display mixed arabic and english text
+
 def render_bidi_text(text: str):
     """
-    Renders text so that each paragraph/line automatically gets the correct
-    reading direction: Arabic -> right-to-left, English -> left-to-right.
-    Also converts common Markdown syntax (#, ##, ###, bullets, bold) to HTML,
-    since dir="auto" needs real HTML elements to apply per-line direction.
+    renders text so that arabic automatically reads right-to-left and english left-to-right.
+    also handles simple markdown like bolding, headings, and lists by converting them to html,
+    which helps the browser figure out the reading direction for each line.
     """
     import html as _html
     import re
@@ -57,7 +54,7 @@ def render_bidi_text(text: str):
         line = raw_line.rstrip()
         stripped = line.strip()
 
-        # --- Code fence handling (```...```) ---
+        # check if we are entering or exiting a code block
         fence_match = re.match(r"^```(\w*)\s*$", stripped)
         if fence_match:
             if not in_code_block:
@@ -79,7 +76,7 @@ def render_bidi_text(text: str):
             code_lines.append(raw_line)
             continue
 
-        # --- Horizontal rule (---  or ***  or ___) ---
+        # handle horizontal dividers
         if re.match(r"^(-{3,}|\*{3,}|_{3,})$", stripped):
             close_list()
             html_parts.append('<hr style="margin: 1em 0; border: none; border-top: 1px solid rgba(128,128,128,0.4);">')
@@ -90,12 +87,12 @@ def render_bidi_text(text: str):
             html_parts.append("<br>")
             continue
 
-        # Escape HTML special chars first
+        # escape html special characters so they don't break the page
         escaped = _html.escape(stripped)
 
-        # Bold: **text** -> <b>text</b>
+        # format bold text
         escaped = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
-        # Italic: *text* -> <i>text</i> (after bold is handled)
+        # format italic text
         escaped = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<i>\1</i>", escaped)
 
         heading_match = re.match(r"^(#{1,6})\s+(.*)", line.strip())
@@ -140,9 +137,9 @@ def render_bidi_text(text: str):
     st.markdown(full_html, unsafe_allow_html=True)
 
 
-# ----------------------------
-# Step 1: Gemini Explainer
-# ----------------------------
+
+# step 1: ai explainer
+
 def get_gemini_explanation(user_text: str) -> str:
     if not GEMINI_API_KEY:
         raise ValueError("GEMINI_API_KEY is missing. Please set it in your .env file.")
@@ -158,9 +155,7 @@ def get_gemini_explanation(user_text: str) -> str:
     return response.text
 
 
-# ----------------------------
-# Step 2: Gemini Formatter (2nd call)
-# ----------------------------
+# step 2: ai formatter
 def get_gemini_formatting(explained_text: str) -> str:
     if not GEMINI_API_KEY:
         raise ValueError("GEMINI_API_KEY is missing. Please set it in your .env file.")
@@ -176,13 +171,11 @@ def get_gemini_formatting(explained_text: str) -> str:
     return response.text
 
 
-# ----------------------------
-# Streamlit UI
-# ----------------------------
+# build the streamlit web interface
 st.set_page_config(page_title="Egyptian Arabic Explainer + Formatter", page_icon="📘", layout="wide")
 
 st.title("📘 Egyptian Arabic Explainer & Visual Formatter")
-st.caption("Step 1: Gemini explains your text in Egyptian Arabic. Step 2: Gemini formats it beautifully.")
+st.caption("step 1: the AI explains your text in Egyptian Arabic. step 2: it formats the result beautifully.")
 
 if "gemini_output" not in st.session_state:
     st.session_state.gemini_output = ""
@@ -222,9 +215,7 @@ if run_button:
         except Exception as e:
             st.error(f"An error occurred: {e}")
 
-# ----------------------------
-# Display Results
-# ----------------------------
+# show the results to the user
 if st.session_state.gemini_output or st.session_state.final_output:
     tab1, tab2 = st.tabs(["✨ Final Formatted Result", "🔍 Raw Output (Step 1)"])
 
