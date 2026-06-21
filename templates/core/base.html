@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaladiBot - {% block title %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/core/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>✨ BaladiBot</h2>
+        </div>
+        <nav>
+            <a href="{% url 'explainer' %}" class="nav-link">Egyptian Explainer</a>
+            <a href="{% url 'prompt_generator' %}" class="nav-link">Prompt Generator</a>
+        </nav>
+        <div class="api-key-section">
+            <h4>⚙️ Configuration</h4>
+            <input type="password" id="api-key-input" placeholder="Gemini API Key" value="{{ api_key|default:'' }}">
+            <button id="save-key-btn">Save Key</button>
+            <div id="api-key-msg" style="margin-top: 10px; font-size: 0.9em;"></div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script>
+        document.getElementById('save-key-btn').addEventListener('click', async () => {
+            const key = document.getElementById('api-key-input').value;
+            const btn = document.getElementById('save-key-btn');
+            btn.textContent = 'Saving...';
+            try {
+                const res = await fetch("{% url 'set_api_key' %}", {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({api_key: key})
+                });
+                if(res.ok) {
+                    document.getElementById('api-key-msg').innerText = '✅ Saved securely.';
+                    document.getElementById('api-key-msg').style.color = '#4ade80';
+                } else {
+                    document.getElementById('api-key-msg').innerText = '❌ Failed to save.';
+                    document.getElementById('api-key-msg').style.color = '#f87171';
+                }
+            } catch(e) {
+                console.error(e);
+            }
+            btn.textContent = 'Save Key';
+            setTimeout(() => { document.getElementById('api-key-msg').innerText = ''; }, 3000);
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
