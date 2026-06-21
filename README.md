@@ -1,12 +1,12 @@
 # 📘 BaladiBot
 
-BaladiBot is a Streamlit application that acts as an expert educator. It takes any input text, explains it in fluent Egyptian Arabic, and beautifully formats the output with emojis, bullet points, and markdown styling for high scannability. It utilizes Google's Generative AI (Gemini) models to both explain and format the content seamlessly.
+BaladiBot is a Streamlit multi-page application that provides useful AI tools powered by Google's Generative AI (Gemini). It currently features an Egyptian Arabic Explainer and an interactive Prompt Generator.
 
 ## Features
-- **Egyptian Arabic Explainer**: Explains concepts natively in clear and easy-to-understand Egyptian Arabic.
-- **Visual Formatter**: Transforms the explanation into a visually engaging format using Gemini.
+- **Egyptian Arabic Explainer**: Explains concepts natively in clear and easy-to-understand Egyptian Arabic. Includes a visual formatter that transforms the explanation into an engaging format using emojis, bullet points, and markdown styling.
 - **Bi-directional Text Support**: Renders mixed Arabic (RTL) and English (LTR) text automatically.
 - **Markdown Export**: Download your formatted explanations directly as a `.md` file.
+- **Interactive Prompt Generator**: Work iteratively with an AI Prompt Engineer to craft the perfect prompt for your needs. Includes a conversational chat interface.
 
 ## Setup Instructions
 

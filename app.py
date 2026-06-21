@@ -172,9 +172,14 @@ def get_gemini_formatting(explained_text: str) -> str:
 
 
 # build the streamlit web interface
-st.set_page_config(page_title="Egyptian Arabic Explainer + Formatter", page_icon="📘", layout="wide")
+LOGO_PATH = "logo.png"
+page_icon = LOGO_PATH if os.path.exists(LOGO_PATH) else "📘"
+st.set_page_config(page_title="Egyptian Arabic Explainer + Formatter", page_icon=page_icon, layout="wide")
 
-st.title("📘 Egyptian Arabic Explainer & Visual Formatter")
+if os.path.exists(LOGO_PATH):
+    st.logo(LOGO_PATH)
+
+st.title("Egyptian Arabic Explainer & Visual Formatter")
 st.caption("step 1: the AI explains your text in Egyptian Arabic. step 2: it formats the result beautifully.")
 
 if "gemini_output" not in st.session_state:
