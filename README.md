@@ -1,87 +1,63 @@
 # BaladiBot 🇪🇬
 
-An AI-powered web application that explains academic or complex text in **Egyptian Arabic** and formats the output beautifully. Built with Django and powered by Google's Gemini API.
+An AI-powered web application that explains academic or complex text in **Egyptian Arabic** and formats the output beautifully. Built purely with HTML, CSS, and Vanilla JavaScript, making it blindingly fast and free to host anywhere. Powered by Google's Gemini API directly from the browser.
 
 ## Features
 
 - **Egyptian Arabic Explainer** — Paste any text and get a detailed, engaging explanation written in Egyptian Arabic dialect. The AI then formats the result with emojis, bold text, and clean structure.
 - **Prompt Generator** — An interactive chat with an AI Prompt Engineer that helps you craft the perfect prompt through an iterative interview process.
-- **Per-session API Key** — Each visitor enters their own Gemini API key. Keys are stored securely in the user's session, never on disk.
+- **No Backend Needed** — Each visitor enters their own Gemini API key. Keys are stored securely in the browser's `localStorage` and never touch a backend server. 
+- **Premium UI** — Beautiful dark-mode glassmorphism design.
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Backend | Django 6 |
-| AI | Google Gemini 2.5 Flash |
+| Architecture | Static Site (Client-Side Only) |
+| AI | `@google/generative-ai` SDK |
 | Frontend | Vanilla HTML, CSS, JavaScript |
-| Static Files | WhiteNoise |
-| Production Server | Gunicorn |
+| Markdown Parsing | `marked.js` |
 
 ## Getting Started (Local Development)
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/BaladiBot.git
-cd BaladiBot
+Because this is a static site, you don't even need to install Python, Node, or any dependencies!
 
-# 2. Create a virtual environment
-python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # macOS / Linux
+1. Clone the repository or download the ZIP.
+2. Open `index.html` in your web browser.
+3. Paste your Gemini API Key in the sidebar.
+4. Enjoy!
 
-# 3. Install dependencies
-pip install -r requirements.txt
+*(Note: If you run into CORS issues with local file loading in some strict browsers, you can run a simple local server: `python -m http.server 8000` and visit `http://localhost:8000`)*
 
-# 4. Create a .env file for local development
-echo "DEBUG=True" > .env
-echo "DJANGO_SECRET_KEY=your-random-secret-key-here" >> .env
+## Deploying to Netlify (Free & Instant)
 
-# 5. Run migrations
-python manage.py migrate
+Since there is no backend, this site is perfectly suited for Netlify.
 
-# 6. Start the development server
-python manage.py runserver
-```
+### Method 1: Drag and Drop
+1. Go to [Netlify Drop](https://app.netlify.com/drop).
+2. Drag and drop the `BaladiBot` folder onto the page.
+3. Your site is live!
 
-Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) and enter your Gemini API key in the sidebar.
-
-## Deploying to Render (Free)
-
-1. Push this repo to GitHub.
-2. Go to [render.com](https://render.com) → **New Web Service**.
-3. Connect your GitHub repo.
-4. Set the following:
-   - **Build Command:** `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
-   - **Start Command:** `gunicorn baladi_project.wsgi`
-5. Add these **Environment Variables**:
-   - `DJANGO_SECRET_KEY` — Generate one at [djecrety.ir](https://djecrety.ir/)
-   - `ALLOWED_HOSTS` — Your Render URL, e.g. `baladibot.onrender.com`
-   - `CSRF_TRUSTED_ORIGINS` — `https://baladibot.onrender.com`
-   - `DEBUG` — `False`
-6. Click **Deploy**. Your site will be live in a few minutes.
+### Method 2: GitHub Integration
+1. Push this code to a GitHub repository.
+2. Log into [Netlify](https://www.netlify.com/).
+3. Click **Add new site** -> **Import an existing project**.
+4. Select GitHub, choose your repo.
+5. Leave the Build Command and Publish directory blank (or set it to `/`).
+6. Click **Deploy site**.
 
 ## Project Structure
 
 ```
 BaladiBot/
-├── baladi_project/       # Django project settings & config
-│   ├── settings.py       # Production-ready settings (env-based)
-│   ├── urls.py           # Root URL config
-│   └── wsgi.py           # WSGI entry point
-├── core/                 # Main application
-│   ├── views.py          # All views & API endpoints
-│   └── urls.py           # App URL routes
-├── templates/core/       # HTML templates
-│   ├── base.html         # Base layout (sidebar + nav)
-│   ├── explainer.html    # Explainer page
-│   └── prompt_generator.html  # Chat page
-├── static/core/css/      # CSS styles
-│   └── style.css         # Dark mode glassmorphism design
-├── Procfile              # Deployment start command
-├── runtime.txt           # Python version
-├── requirements.txt      # Dependencies
-└── manage.py             # Django management script
+├── index.html                  # The Egyptian Explainer page
+├── prompt_generator.html       # The interactive Prompt Generator chat
+├── css/
+│   └── style.css               # Shared premium dark-mode styling
+└── js/
+    ├── api_key.js              # Manages saving/loading the API key
+    ├── explainer.js            # Calls Gemini API and updates the Explainer UI
+    └── prompt_generator.js     # Handles the interactive chat with Gemini
 ```
 
 ## License

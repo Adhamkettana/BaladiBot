@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaladiBot - Egyptian Explainer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>✨ BaladiBot</h2>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link active">Egyptian Explainer</a>
+            <a href="prompt_generator.html" class="nav-link">Prompt Generator</a>
+        </nav>
+        <div class="api-key-section">
+            <h4>⚙️ Configuration</h4>
+            <input type="password" id="api-key-input" placeholder="Gemini API Key">
+            <button id="save-key-btn">Save Key</button>
+            <div id="api-key-msg" style="margin-top: 10px; font-size: 0.9em;"></div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="glass-container">
+            <h1>Egyptian Arabic Explainer & Visual Formatter</h1>
+            <p class="caption">Step 1: AI explains your text in Egyptian Arabic. Step 2: Formats the result beautifully.</p>
+
+            <div id="api-key-warning" class="alert warning hidden">⚠️ GEMINI_API_KEY is not set. Please enter it in the sidebar.</div>
+
+            <div class="input-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <label for="source-text" style="color: var(--text-muted); font-weight: 500;">Your Text</label>
+                <button id="paste-btn" class="icon-btn" title="Paste from clipboard">📋 Paste</button>
+            </div>
+            <div class="input-group">
+                <textarea id="source-text" placeholder="Paste the text you want explained here..." rows="8"></textarea>
+            </div>
+            
+            <div class="actions">
+                <button id="run-btn" class="primary-btn">🚀 Run Full Pipeline</button>
+                <button id="clear-btn" class="secondary-btn">🗑️ Clear Results</button>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p id="loading-text">Processing...</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <div class="tabs" style="display: flex; align-items: center;">
+                    <button class="tab-btn active" data-target="formatted">✨ Final Formatted Result</button>
+                    <button class="tab-btn" data-target="raw">🔍 Raw Output</button>
+                    <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+                        <button id="copy-md-btn" class="icon-btn" title="Copy as Markdown">📋 Copy Markdown</button>
+                        <button id="copy-text-btn" class="icon-btn" title="Copy as Plain Text">📋 Copy Text</button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="formatted"></div>
+                <div class="tab-content" id="raw"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script type="module" src="js/api_key.js"></script>
+    <script type="module" src="js/explainer.js"></script>
+</body>
+</html>
